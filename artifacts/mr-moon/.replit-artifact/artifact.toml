@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Mr Moon - Crypto Exchange"
+version = "1.0.0"
+id = "artifacts/mr-moon"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18761
+
+[services.development]
+run = "pnpm --filter @workspace/mr-moon run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/mr-moon", "run", "build" ]
+publicDir = "artifacts/mr-moon/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18761"
+BASE_PATH = "/"
