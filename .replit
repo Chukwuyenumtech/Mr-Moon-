@@ -23,3 +23,11 @@ timeoutMs = 20000
 
 [userenv.shared]
 JWT_SECRET = "mr-moon-jwt-secret-2025-change-in-prod"
+
+[[ports]]
+localPort = 8080
+externalPort = 8080
+
+[[ports]]
+localPort = 18761
+externalPort = 80

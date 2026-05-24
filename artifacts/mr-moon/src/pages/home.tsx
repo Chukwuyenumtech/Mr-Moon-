@@ -6,11 +6,8 @@ import { SiBitcoin, SiEthereum, SiTether } from "react-icons/si";
 import { ArrowRight, Shield, Zap, Globe } from "lucide-react";
 
 export default function Home() {
-  const { data: prices } = useGetCryptoPrices({
-    query: {
-      refetchInterval: 10000,
-    }
-  });
+  // Prices are pushed via WebSocket (useLivePrices in App.tsx) — no polling needed
+  const { data: prices } = useGetCryptoPrices();
 
   return (
     <div className="flex flex-col gap-24 pb-20">

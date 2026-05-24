@@ -16,6 +16,7 @@ import Transactions from "@/pages/transactions";
 import Admin from "@/pages/admin";
 
 import { useEffect } from "react";
+import { useLivePrices } from "@/hooks/useLivePrices";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -30,6 +31,7 @@ function InitApp() {
   useEffect(() => {
     document.documentElement.classList.add("dark");
   }, []);
+  useLivePrices();
   return null;
 }
 
